@@ -1,57 +1,51 @@
-=== Plugin Name ===
-
+=== ACF CPT Options Pages ===
 Contributors: tusko-trush
-Donate link: https://donatua.com/@tusko
-Tags: Advanced Custom Fields, ACF Options, Custom Post Type, Archive
-Requires at least: 3.0
-Tested up to: 6.2
-Stable tag: 2.0.9
-License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Donate link: https://send.monobank.ua/jar/ABrTtpcSbR
+Tags: acf, options page, custom post type, archive, secure custom fields
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.1.0
+License: GPLv3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Small addon for ACF Options. Adds ACF location for each custom post type.
-
-**New feature** in the major version 2!<br>
-<span style="color:red">Important!</span><br>
-**After update to v2+ you must reconnect Field Groups to Options Pages**
-
-
-Now you can activate/deactivate CPTs and create custom options pages for each CPT.
-By default, options pages are activated for all custom post types.
-
+ACF options pages for your custom post types and their archives. Works with ACF PRO and Secure Custom Fields.
 
 == Description ==
 
-Small addon for ACF Options. Adds ACF location for each custom post type.
+Adds an ACF options page under every custom post type menu, so each post type gets its own settings: archive title, intro text, banner, anything you build with ACF fields.
 
-**New feature** in the major version 2!<br>
-<span style="color:red">Important!</span><br>
-**After update to v2+ you must reconnect Field Groups to Options Pages**
+* Turn options pages on or off per post type.
+* Add as many subpages per post type as you need.
+* Read the values with the usual ACF functions: `get_field()`, `the_field()`, `have_rows()`, the `[acf]` shortcode.
+* WPML, Polylang and qTranslate-XT support.
 
+By default, options pages are enabled for all custom post types with an archive.
 
-Now you can activate/deactivate CPTs and create custom options pages for each CPT.
-By default, options pages are activated for all custom post types.
+= Requirements =
+
+One of these plugins, installed and active:
+
+* [ACF PRO](https://www.advancedcustomfields.com/pro/)
+* [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (free)
+
+The free version of ACF has no options pages, so it is not enough on its own.
 
 = Usage =
 
-The default functions of [ACF plugin](http://www.advancedcustomfields.com/ "Advanced Custom Fields") (`get_field, the_field, etc.`) can be used to load values from a CPT Options Pages, but second parameter is required to target the CPT options.
+Pass the options page ID as the second parameter of any ACF function, the same way you would pass a `$post_id`.
 
-This is similar to passing through a `$post_id` parameter to target a specific post object.
-
-The `$post_id` parameter needed is a string containing the `cpt_` and CPT name in the following format; `"cpt_{CPT_NAME}"` and for subpages you can copy generated ID while creating subpages.
-
+The ID is `cpt_` followed by the post type name: `cpt_{POST_TYPE}`. For a subpage, copy the Page ID shown next to it on the settings page.
 
 = Examples =
 
->In examples Custom Post Type name is `projects`.
-
-So, let's go!
+The post type in these examples is `projects`.
 
 **Display a field**
 
     <p><?php the_field('field_name', 'cpt_projects'); ?></p>
 
-and the subpage's field
+and a field from a subpage
 
     <p><?php the_field('field_name', 'cpt_projects_testpage'); ?></p>
 
@@ -78,10 +72,11 @@ and the subpage's field
 
     [acf field="field_name" post_id="cpt_projects"]
 
-> Please read documentation about [shortcodes with ACF](http://www.advancedcustomfields.com/resources/shortcode/ "ACF Shortcode")
+Read more about [the ACF shortcode](https://www.advancedcustomfields.com/resources/shortcode/ "ACF Shortcode").
 
+= Customization =
 
-## Customization
+Change the menu and page title of a post type options page in your `functions.php`:
 
 `
     function cpt_projects_customize($cptmenu) {
@@ -93,56 +88,75 @@ and the subpage's field
     add_filter('cpt_projects_acf_page_args', 'cpt_projects_customize');
 `
 
-Don't forget to replace `cpt_projects_` to your custom post type name :)
-It works only for first level options pages, not for subpages.
+Replace `cpt_projects` with `cpt_` + your post type name. The filter works for first level options pages only, not for subpages.
 
+To change which post types get options pages, filter the `get_post_types()` arguments:
 
-= Donate =
+`
+    add_filter('cpt_options_post_types_params', function ($args) {
+        $args['public'] = true;
+        return $args;
+    });
+`
 
-[Support plugin](https://donatua.com/@tusko)
+= Multilingual =
 
-= License =
+**WPML / Polylang**
 
-Copyright (c) 2023, [Tusko Trush](https://frontend.im/?github "Front-End Developer")
-
-= Requirements =
-
-You must buy ACF PRO or ACF Options Page Addon.
-
-= Translation =
+Add the `ICL_LANGUAGE_CODE` constant to the page ID, for example: `get_field('archive_title', 'cpt_projects_' . ICL_LANGUAGE_CODE)`.
 
 **qTranslate-XT**
 
-This plugin is compatible and has included [ACF qTranslate](https://uk.wordpress.org/plugins/acf-qtranslate/ "ACF qTranslate").
-Just enjoy!
+Works out of the box with [ACF qTranslate](https://wordpress.org/plugins/acf-qtranslate/ "ACF qTranslate").
 
-**qTranslate-X**
+= Support the plugin =
 
-If you are using Qtranslate-X, you must install [ACF qTranslate](https://uk.wordpress.org/plugins/acf-qtranslate/ "ACF qTranslate").
+[Donate](https://send.monobank.ua/jar/ABrTtpcSbR) · [GitHub](https://github.com/Tusko/ACF-CPT-Options-Pages)
 
-**WPML/Polylang**
-
-If you are using WPML or Polylang, you must add constant `ICL_LANGUAGE_CODE` to `post_id`,
-for example: `get_field('archive_title', 'cpt_projects_' . ICL_LANGUAGE_CODE)`.
-
+More from the author: [sagbot.app](https://sagbot.app)
 
 == Installation ==
 
-1. Upload 'acf-cpt-options-pages' to the `/wp-content/plugins/` directory.
-2. Activate the plugin through the`Plugins` menu in WordPress.
-3. Go to `Custom fields` submenu `CPT Options page` and activate CPTs what you need or create subpages for that.
-4. Create your Custom Field Group, set location rule `Options Page` and choose your CPT options page or subpage.
-5. Read the documentation to display your data.
+1. Install and activate ACF PRO or Secure Custom Fields.
+2. Install this plugin from Plugins → Add New, or upload the `acf-cpt-options-pages` folder to `/wp-content/plugins/`, then activate it.
+3. Go to ACF (Custom Fields) → CPT Options Pages, choose the post types you need and add subpages.
+4. Create a Field Group, set the location rule "Options Page" and choose your post type options page or subpage.
+5. Show the values in your theme as described in Usage.
 
 == Frequently Asked Questions ==
 
-If you have any questions on this please post an issue/question at [Github Issues](https://github.com/Tusko/ACF-CPT-Options-Pages/issues)
+= The plugin says ACF PRO or Secure Custom Fields is required =
+
+Options pages are not part of free ACF. Install ACF PRO or the free Secure Custom Fields plugin.
+
+= My post type has no options page =
+
+The post type needs `has_archive` set to `true` and must not be a built-in type. Use the `cpt_options_post_types_params` filter to change that.
+
+= I updated from version 1.x and my fields are gone =
+
+Version 2 changed the options page slugs. Open each Field Group and pick the options page again in its location rules.
+
+= Where do I ask a question? =
+
+Post on the [support forum](https://wordpress.org/support/plugin/acf-cpt-options-pages/) or open a [GitHub issue](https://github.com/Tusko/ACF-CPT-Options-Pages/issues).
 
 == Screenshots ==
 
-1. assets/screenshot-1.png
+1. Settings page: enable options pages per post type and add subpages.
 
 == Changelog ==
+
+= 2.1.0 =
+* Tested up to WordPress 7.2 with ACF PRO and Secure Custom Fields.
+* Secure Custom Fields support (free alternative to ACF PRO).
+* All texts are now plain English in the code, so English sites no longer show placeholders like "Admin Error Notice". Translations come from translate.wordpress.org.
+* Settings page: the admin menu updates right after saving, with a "Settings saved" notice.
+* Settings page: unchecking a post type that has subpages now really turns it off.
+* Settings page: apostrophes in subpage names are no longer saved with backslashes.
+* Security: all output is escaped.
+* New donate link.
+* Requires WordPress 6.0+ and PHP 7.4+.
 
 = 2.0.9 =
 * Tested up with WP 6.2 and ACF Pro 6.1.3
@@ -183,8 +197,6 @@ If you have any questions on this please post an issue/question at [Github Issue
 = 1.1.0 =
 * Support MO translations
 * Customization using `add_filter`
-
-= 1.1.0 =
 * WPML and Polylang compatibility added.
 
 = 1.0.2 =
@@ -196,6 +208,5 @@ If you have any questions on this please post an issue/question at [Github Issue
 
 == Upgrade Notice ==
 
-= 1.0.2 =
-* Update documentation.
-* Change labels and slugs.
+= 2.1.0 =
+Compatibility update for WordPress 7.2. Adds Secure Custom Fields support. Existing options pages and field values stay as they are.

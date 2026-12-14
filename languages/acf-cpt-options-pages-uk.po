@@ -1,59 +1,107 @@
-# Copyright (C) 2017
-# This file is distributed under the same license as the  package.
+# Copyright (C) 2026 Tusko Trush
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Advanced Custom Fields : CPT Options Pages\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/POT-Creation-Date: 2017-04-04 17:16+0200\n"
-"PO-Revision-Date: 2018-08-03 17:29+0300\n"
-"Last-Translator: \n"
-"Language-Team: https://frontend.im/\n"
+"Project-Id-Version: Advanced Custom Fields : CPT Options Pages 2.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/acf-cpt-options-pages\n"
+"POT-Creation-Date: 2026-12-14T17:02:42+00:00\n"
+"PO-Revision-Date: 2026-12-14T16:09:49+00:00\n"
+"Last-Translator: Tusko Trush\n"
+"Language-Team: none\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.8.9\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"POT-Creation-Date: \n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: acf-cpt-options-pages\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: class.acf-cpt-options-pages.php:26
-msgid "Admin Error Notice"
+#. Plugin Name of the plugin
+#: cpt-acf.php
+msgid "ACF CPT Options Pages"
+msgstr "ACF CPT Options Pages"
+
+#. Plugin URI of the plugin
+#: cpt-acf.php
+msgid "https://wordpress.org/plugins/acf-cpt-options-pages/"
 msgstr ""
-"Плагін <strong>Advanced Custom Fields : CPT Options Pages</strong> не працює самостійно.<br>Будь ласка, "
-"придбайте <a href=\"http://www.advancedcustomfields.com/add-ons/options-page/\">ACF Options Page Addon</a> або "
-"<a href=\"http://www.advancedcustomfields.com/pro/\">ACF PRO</a> та встановіть його"
 
-#: class.acf-cpt-options-pages.php:34
-msgid "Settings"
-msgstr "Налаштування"
+#. Description of the plugin
+#: cpt-acf.php
+msgid "Enables ACF options pages for a post type archive."
+msgstr "Додає сторінки опцій ACF для архівів типів записів."
 
-#: class.acf-cpt-options-pages.php:35
-msgid "Documentation"
-msgstr "Документація"
+#. Author of the plugin
+#: cpt-acf.php
+msgid "Tusko Trush"
+msgstr ""
 
-#: class.acf-cpt-options-pages.php:40
-msgid "CPT Options Pages"
-msgstr "CPT Options Pages"
+#. Author URI of the plugin
+#: cpt-acf.php
+msgid "https://frontend.im/"
+msgstr ""
 
-#: class.acf-cpt-options-pages.php:83
+#. translators: %s: post type name or subpage name
+#: class.acf-cpt-options-pages.php:126
+#, php-format
 msgid "%s Options"
 msgstr "%s Опції"
 
-#: tpl-settings-page.php:17
+#. translators: 1: link to ACF PRO, 2: link to Secure Custom Fields
+#: class.acf-cpt-options-pages.php:160
+#, php-format
+msgid "<strong>ACF CPT Options Pages</strong> needs %1$s or %2$s to be installed and active."
+msgstr "<strong>ACF CPT Options Pages</strong> потребує встановленого та активного %1$s або %2$s."
+
+#: class.acf-cpt-options-pages.php:168
+msgid "Settings"
+msgstr "Налаштування"
+
+#: class.acf-cpt-options-pages.php:169
+msgid "Documentation"
+msgstr "Документація"
+
+#: class.acf-cpt-options-pages.php:171
+msgid "Support plugin"
+msgstr "Підтримати плагін"
+
+#: class.acf-cpt-options-pages.php:177
+msgid "CPT Options Pages"
+msgstr "CPT Options Pages"
+
+#: class.acf-cpt-options-pages.php:194
+msgid "Insufficient permissions."
+msgstr "Недостатньо прав."
+
+#: tpl-settings-page.php:24
+msgid "Settings saved."
+msgstr "Налаштування збережено."
+
+#: tpl-settings-page.php:27 tpl-settings-page.php:51
 msgid "Subpage Name"
 msgstr "Назва дочірньої сторінки"
 
-#: tpl-settings-page.php:18
+#: tpl-settings-page.php:27
+msgid "This subpage name is already used."
+msgstr "Така назва дочірньої сторінки вже існує."
+
+#: tpl-settings-page.php:29
 msgid "Choose post types to enable options page"
 msgstr "Оберіть типи записів, для яких необхідно додати сторінки опцій"
 
-#: tpl-settings-page.php:48
+#: tpl-settings-page.php:45
+msgid "Add subpage"
+msgstr "Додати дочірню сторінку"
+
+#: tpl-settings-page.php:53
 msgid "Page ID"
 msgstr "ID сторінки"
 
-#: tpl-settings-page.php:55
+#: tpl-settings-page.php:61
+msgid "Support plugin development"
+msgstr "Підтримати розробку плагіну"
+
+#: tpl-settings-page.php:63
 msgid "No Custom Post Types found."
 msgstr "Власних типів записів не знайдено."
 
-#: tpl-settings-page.php:64
-msgid "Buy me a beer"
-msgstr "<p><a href=\"https://donatua.com/@tusko\" target=\"_blank\">Підтримати розробку плагіну</a></p>"

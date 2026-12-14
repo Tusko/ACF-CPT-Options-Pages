@@ -2,7 +2,7 @@
 
 Small addon for ACF Options. Adds ACF location for each custom post type.
 
-You can install it from [Wordpress Plugins Repository](https://wordpress.org/plugins/acf-cpt-options-pages)
+You can install it from [WordPress Plugins Repository](https://wordpress.org/plugins/acf-cpt-options-pages)
 
 **New feature** in the major version 2!
 
@@ -93,13 +93,18 @@ It works only for first level options pages, not for subpages.
 
 ## License
 
-Copyright (c) 2021, [Tusko Trush](https://frontend.im/?github "Front-End Developer")
+Copyright (c) 2026, [Tusko Trush](https://frontend.im/?github "Front-End Developer")
 
 > See LICENSE for more info.
 
 ## Requirements
 
-You must buy ACF PRO or ACF Options Page Addon.
+One of these plugins, installed and active:
+
+- [ACF PRO](https://www.advancedcustomfields.com/pro/)
+- [Secure Custom Fields](https://wordpress.org/plugins/secure-custom-fields/) (free)
+
+The free version of ACF has no options pages, so it is not enough on its own.
 
 ## Translation
 
@@ -130,3 +135,5 @@ Just enjoy!
 ---
 
 If you have any questions on this please post an issue/question: https://github.com/Tusko/ACF-CPT-Options-Pages/issues
+
+[Donate](https://send.monobank.ua/jar/ABrTtpcSbR) · More from the author: [sagbot.app](https://sagbot.app)
