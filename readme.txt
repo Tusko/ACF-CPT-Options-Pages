@@ -154,7 +154,9 @@ Post on the [support forum](https://wordpress.org/support/plugin/acf-cpt-options
 * Settings page: the admin menu updates right after saving, with a "Settings saved" notice.
 * Settings page: unchecking a post type that has subpages now really turns it off.
 * Settings page: apostrophes in subpage names are no longer saved with backslashes.
+* Security: fixed Cross Site Request Forgery (CSRF) on the settings page, reported via Patchstack. Saving now checks a nonce and the manage_options capability.
 * Security: all output is escaped.
+* Fixed "Invalid argument supplied for foreach()" warning when a saved post type no longer exists.
 * New donate link.
 * Requires WordPress 6.0+ and PHP 7.4+.
 
@@ -209,4 +211,4 @@ Post on the [support forum](https://wordpress.org/support/plugin/acf-cpt-options
 == Upgrade Notice ==
 
 = 2.1.0 =
-Compatibility update for WordPress 7.2. Adds Secure Custom Fields support. Existing options pages and field values stay as they are.
+Security fix (CSRF) and compatibility update for WordPress 7.2. Adds Secure Custom Fields support. Existing options pages and field values stay as they are.
